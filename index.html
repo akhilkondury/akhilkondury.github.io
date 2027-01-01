@@ -3,20 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Akhil Kondury</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>Akhil Kondury | Galaga on an FPGA</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    :root { color-scheme: light dark; --bg: #fbfbfc; --fg: #1b1f27; --dim: #5b6472; --line: #dde1e7; --link: #0b63b5; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0c1018; --fg: #e8ecf2; --dim: #9aa5b5; --line: #263041; --link: #6cc4f5; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, sans-serif; }
+    main { max-width: 780px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 4px; }
+    h2 { font-size: 1.5rem; line-height: 1.3; margin: 48px 0 4px; }
+    h3 { font-size: 1.1rem; margin: 32px 0 6px; }
+    p { margin: 0 0 14px; }
+    .dim { color: var(--dim); }
+    a { color: var(--link); }
+    video, img { display: block; width: 100%; height: auto; border-radius: 8px; margin: 18px 0 6px; }
+    figcaption { color: var(--dim); font-size: .9rem; }
+    figure { margin: 0 0 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-weight: 600; width: 38%; }
   </style>
 </head>
 <body>
+<main>
   <h1>Akhil Kondury</h1>
-  <p>Computer Engineering graduate, University of Maryland</p>
-
-  <h2>Projects</h2>
-  <h3>VGA Bouncing Sprite Display</h3>
-  <p>A VGA controller in VHDL running on a Basys3 FPGA.</p>
-
-  <h2>Contact</h2>
+  <p class="dim">Computer Engineering graduate, University of Maryland</p>
   <p><a href="https://www.linkedin.com/in/akhil-k-5a040623b">LinkedIn</a></p>
+
+  <h2>Galaga on an FPGA</h2>
+  <p class="dim">VHDL, Xilinx Vivado, Basys3 (Artix-7). Two-person project for ENEE 445, Fall 2026.</p>
+  <p>A playable version of the arcade game that runs entirely in hardware, with no processor and no software. It drives a VGA monitor, reads the board's buttons and plays sound through a PWM output.</p>
+
+  <figure>
+    <video controls muted playsinline preload="metadata" poster="poster.jpg" src="demo.mp4"></video>
+    <figcaption>Gameplay filmed from the monitor.</figcaption>
+  </figure>
+
+  <h3>How it works</h3>
+  <p><strong>One alien at a time.</strong> A seven-state machine steps through all 40 aliens in block RAM during vertical blanking, so they share one set of movement and collision logic instead of 40 copies. A full update takes about 200 of the 36,000 clock cycles available.</p>
+  <p><strong>No frame buffer.</strong> The renderer finds the sprites that touch the next line, draws that line into one buffer while the other is on screen, then swaps them.</p>
+  <p><strong>Stored flight paths and sound.</strong> A path ROM holds 88 entry and dive routes. Audio samples are packed to 2 bits each, then decoded in hardware.</p>
+
+  <figure>
+    <img src="architecture.jpg" alt="Block diagram. A 100 MHz board clock feeds a clock wizard, then a VGA controller that drives the monitor, game engine, line renderer and audio blocks, each backed by ROM or RAM.">
+    <figcaption>Block diagram of the design.</figcaption>
+  </figure>
+
+  <h3>A bug worth explaining</h3>
+  <p>Aliens were a few pixels off in the first frame of each dive. The game engine was reading the path ROM before the new target had been saved, so it used an old address. The fix was to save the target first and read the path on the next frame.</p>
+
+  <h3>Results</h3>
+  <table>
+    <tr><th>Video</th><td>640 x 480 at 59.5 Hz, 12-bit color</td></tr>
+    <tr><th>Timing</th><td>All constraints met with a 25 MHz pixel clock</td></tr>
+    <tr><th>Logic used</th><td>10,744 LUTs (52%) and 2,672 registers (6%)</td></tr>
+    <tr><th>Block RAM used</th><td>24.5 of 50 tiles (49%)</td></tr>
+  </table>
+
+  <h3>Use of AI</h3>
+  <p>We used ChatGPT throughout the project, including for converting the audio and generating the movement patterns. We checked the results against the timing of the design, which is how we explained and fixed the dive bug above.</p>
+
+  <p class="dim">Made for a class and not affiliated with the makers of Galaga.</p>
+</main>
 </body>
 </html>
