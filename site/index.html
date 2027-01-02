@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Akhil Kondury | Projects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Akhil Kondury</h1>
+  <p class="dim">Computer Engineering graduate, University of Maryland</p>
+  <nav>
+    <a href="#hardware">Hardware &amp; Embedded</a>
+    <a href="#software">Software &amp; Cloud</a>
+    <a href="https://www.linkedin.com/in/akhil-k-5a040623b">LinkedIn</a>
+  </nav>
+
+  <section class="section" id="hardware">
+    <h2>Hardware &amp; Embedded</h2>
+    <p class="dim">FPGA design and bare-metal microcontroller work.</p>
+    <div class="cards">
+      <article class="card featured">
+        <a href="projects/galaga/index.html"><img src="projects/galaga/poster.jpg" alt="Galaga running on a monitor, with aliens flying into formation"></a>
+        <h3><a href="projects/galaga/index.html">Galaga on an FPGA</a></h3>
+        <p class="tools">VHDL, Xilinx Vivado, Basys3</p>
+        <p>A playable version of the arcade game that runs entirely in hardware, with VGA video and sound. Includes a video demo.</p>
+      </article>
+      <article class="card">
+        <h3>STM32 Peripheral Drivers</h3>
+        <p class="tools">ARM Thumb-2 assembly, C, STM32CubeIDE</p>
+        <p>Bare-metal drivers for GPIO, ADC, DAC, timers, SPI and I2C, written without an operating system or hardware abstraction layer.</p>
+      </article>
+      <article class="card">
+        <h3>VGA Bouncing Sprites</h3>
+        <p class="tools">VHDL, Xilinx Vivado, Basys3</p>
+        <p>A 1280 x 1024 VGA controller with two moving sprites and a three-stage pipelined collision detector.</p>
+      </article>
+
+      <!-- NEW PROJECT: copy this block, remove the arrows around it and fill it in.
+      <article class="card">
+        <h3><a href="projects/FOLDER/index.html">PROJECT NAME</a></h3>
+        <p class="tools">TOOLS USED</p>
+        <p>ONE OR TWO SENTENCES.</p>
+      </article>
+      -->
+    </div>
+  </section>
+
+  <section class="section" id="software">
+    <h2>Software &amp; Cloud</h2>
+    <p class="dim">Systems programming and cloud infrastructure.</p>
+    <div class="cards">
+      <article class="card">
+        <h3>A Simple Shell</h3>
+        <p class="tools">C, Unix</p>
+        <p>A Unix-like shell with piping, input and output redirection, and subshells, built on fork, execvp, dup2 and waitpid.</p>
+      </article>
+      <article class="card">
+        <h3>Cloud Game Server</h3>
+        <p class="tools">Google Cloud Platform, Linux</p>
+        <p>Multiplayer game servers hosted on Compute Engine virtual machines, with a cost estimate of about 6 USD a month for 20 hours of weekly play.</p>
+      </article>
+
+      <!-- NEW PROJECT: copy this block, remove the arrows around it and fill it in.
+      <article class="card">
+        <h3><a href="projects/FOLDER/index.html">PROJECT NAME</a></h3>
+        <p class="tools">TOOLS USED</p>
+        <p>ONE OR TWO SENTENCES.</p>
+      </article>
+      -->
+    </div>
+  </section>
+</main>
+</body>
+</html>
